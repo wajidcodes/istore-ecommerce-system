@@ -215,6 +215,7 @@ istore-ecommerce-system/
 │   │       └── images/         # UI Assets and Icons
 │   ├── out/                    # Compiled bytecode
 │   └── .idea/                  # IDE Configuration
+├── Database/                   # SQL scripts (schema.sql, Database_Script.sql, loginaccounts.sql)
 ├── Diagams/                    # UML diagrams
 ├── Project Images/             # Screenshots shown above
 ├── Report/                     # Project report
