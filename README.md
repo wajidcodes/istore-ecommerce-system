@@ -45,6 +45,7 @@
 *   **Product Browsing**: Explore products with images, descriptions, and pricing
 *   **Shopping Cart**: Add products to cart, update quantities, and view totals
 *   **Order Management**: Place orders and track order history in real-time
+* **Wishlist**: Save products from the product view with **Save to Wishlist**, then review or remove them from the **Wishlist** entry in the customer dashboard. Saved items are stored in the `customerwishlist` table in the MySQL `loginaccounts` database (created automatically if missing). Note: the change that wired the wishlist into the dashboard was not compiled/run and was not tested against a live MySQL database.
 *   **Discount Events**: View active promotional events and apply discounts
 *   **Supplier Communication**: Send notifications and inquiries directly to suppliers
 *   **Account Management**: Update profile information, address, and password
@@ -238,6 +239,7 @@ The application relies on a robust relational schema. Key tables include:
 *   **supplierproductimages**: BLOB storage for product visuals.
 *   **customercart**: Shopping-cart items for each customer.
 *   **customerorders**: Transactional records linking users and products.
+* **customerwishlist**: Saved products for each customer (created automatically by **WishlistService** if missing).
 *   **events**: Promotional time-sensitive data.
 *   **supplierapplications**: Supplier registration applications and their approval status.
 
