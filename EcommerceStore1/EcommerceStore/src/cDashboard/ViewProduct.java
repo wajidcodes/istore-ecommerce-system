@@ -184,6 +184,23 @@ public class ViewProduct extends JPanel {
         buyNowButton.setBounds(510, 350, 150, 40);
         add(buyNowButton);
 
+        JButton saveToWishlistButton = new JButton("Save to Wishlist");
+        saveToWishlistButton.setBounds(680, 350, 170, 40);
+        saveToWishlistButton.setBackground(new Color(0, 102, 204));
+        saveToWishlistButton.setForeground(Color.WHITE);
+        saveToWishlistButton.setFont(new Font("Arial", Font.BOLD, 14));
+        saveToWishlistButton.setBorder(BorderFactory.createEmptyBorder());
+        saveToWishlistButton.setFocusPainted(false);
+        saveToWishlistButton.addActionListener(e -> {
+            boolean added = WishlistService.addToWishlist(email, title);
+            if (added) {
+                JOptionPane.showMessageDialog(this, "Saved to wishlist.");
+            } else {
+                JOptionPane.showMessageDialog(this, "Already in wishlist or could not be saved.");
+            }
+        });
+        add(saveToWishlistButton);
+
         buyNowButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 PlaceOrder placeOrder = new PlaceOrder(title, q, supplierID, deliveryCost, email);
