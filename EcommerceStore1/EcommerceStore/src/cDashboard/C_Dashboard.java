@@ -22,6 +22,7 @@ public class C_Dashboard {
     Help h;
     MyCarts myCarts;
     Orders ordersPanel;
+    WishlistPanel wishlistPanel;
     JFrame cFrame;
     CustomerNotifySupplierPanel notify;
 
@@ -31,6 +32,9 @@ public class C_Dashboard {
         h = new Help();
         myCarts = new MyCarts(email, this);
         ordersPanel = new Orders(email);
+        wishlistPanel = new WishlistPanel(email);
+        wishlistPanel.setBounds(200, 50, 980, 600);
+        wishlistPanel.setVisible(false);
         notify = new CustomerNotifySupplierPanel(email);
         events = new Events();
 
@@ -101,6 +105,15 @@ public class C_Dashboard {
             }
         });
 
+
+        navigationBar.getWishlistLabel().addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                hideAllPanels();
+                wishlistPanel.refreshWishlist();
+                wishlistPanel.setVisible(true);
+            }
+        });
+
         cFrame = new JFrame();
         cFrame.setTitle("Dashboard");
         cFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -117,6 +130,7 @@ public class C_Dashboard {
         cFrame.add(myCarts.myCartsPanel);
         cFrame.add(ordersPanel);
         cFrame.add(notify);
+        cFrame.add(wishlistPanel);
         cFrame.setVisible(true);
     }
 
@@ -140,6 +154,7 @@ public class C_Dashboard {
         h.panel.setVisible(false);
         ordersPanel.setVisible(false);
         notify.setVisible(false);
+        if (wishlistPanel != null) wishlistPanel.setVisible(false);
         if (myCarts != null) myCarts.myCartsPanel.setVisible(false);
 
         // Remove all ViewProduct panels if any

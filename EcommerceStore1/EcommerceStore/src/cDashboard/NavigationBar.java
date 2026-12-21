@@ -9,6 +9,8 @@ import java.awt.event.MouseEvent;
 
 public class NavigationBar extends SMenu {
 
+    private JLabel wishlistLabel;
+
     public NavigationBar() {
         getMenuPanel().setBackground(new Color(0xFDC5F5));
         getLogoPanel().setBackground(new Color(0xFDC5F5));
@@ -56,9 +58,32 @@ public class NavigationBar extends SMenu {
         getMenuLabel7().setFont(new Font("SansSerif", Font.PLAIN, 12));
         getMenuLabel7().setIcon(new ImageIcon(ClassLoader.getSystemResource("images/cHelpCenter.png")));
 
+        wishlistLabel = new JLabel("Wishlist");
+        wishlistLabel.setForeground(Color.BLACK);
+        wishlistLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        wishlistLabel.setIcon(new ImageIcon(ClassLoader.getSystemResource("images/cMyOrders.png")));
+        wishlistLabel.setIconTextGap(15);
+        wishlistLabel.setBounds(25, 440, 150, 40);
+        wishlistLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                wishlistLabel.setForeground(Color.WHITE);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                wishlistLabel.setForeground(Color.BLACK);
+            }
+        });
+        getMenuPanel().add(wishlistLabel);
+
         getMenuLabel8().setText("Log out");
         getMenuLabel8().setForeground(Color.BLACK);
         getMenuLabel8().setFont(new Font("SansSerif", Font.PLAIN, 12));
         getMenuLabel8().setIcon(new ImageIcon(ClassLoader.getSystemResource("images/cLogOut.png")));
+    }
+
+    public JLabel getWishlistLabel() {
+        return wishlistLabel;
     }
 }
