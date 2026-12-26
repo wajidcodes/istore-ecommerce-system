@@ -85,7 +85,6 @@ public class C_Dashboard {
             public void mouseClicked(MouseEvent e) {
                 hideAllPanels();
                 myCarts.myCartsPanel.setVisible(true);
-                myCarts.l
                 cFrame.revalidate();
                 cFrame.repaint();
             }
